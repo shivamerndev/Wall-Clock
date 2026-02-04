@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimalist Watch</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-black min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-lg">
+        <svg viewBox="0 0 400 400" class="w-full h-full">
+            <!-- Outer Shadow Circle -->
+            <circle cx="200" cy="200" r="195" fill="none" stroke="#1a1a1a" stroke-width="10" opacity="0.5"/>
+            
+            <!-- Watch Face -->
+            <circle cx="200" cy="200" r="185" fill="#0a0a0a"/>
+            
+            <!-- Outer Bezel Ring -->
+            <circle cx="200" cy="200" r="185" fill="none" stroke="#3a3a3a" stroke-width="3"/>
+            <circle cx="200" cy="200" r="180" fill="none" stroke="#2a2a2a" stroke-width="1"/>
+            
+            <!-- Hour Markers -->
+            <!-- 12 o'clock -->
+            <rect x="197" y="25" width="6" height="20" fill="#888" rx="2"/>
+            <!-- 3 o'clock -->
+            <rect x="355" y="197" width="20" height="6" fill="#888" rx="2"/>
+            <!-- 6 o'clock -->
+            <rect x="197" y="355" width="6" height="20" fill="#888" rx="2"/>
+            <!-- 9 o'clock -->
+            <rect x="25" y="197" width="20" height="6" fill="#888" rx="2"/>
+            
+            <!-- Smaller hour markers -->
+            <circle cx="270" cy="70" r="3" fill="#666"/>
+            <circle cx="330" cy="130" r="3" fill="#666"/>
+            <circle cx="330" cy="270" r="3" fill="#666"/>
+            <circle cx="270" cy="330" r="3" fill="#666"/>
+            <circle cx="130" cy="330" r="3" fill="#666"/>
+            <circle cx="70" cy="270" r="3" fill="#666"/>
+            <circle cx="70" cy="130" r="3" fill="#666"/>
+            <circle cx="130" cy="70" r="3" fill="#666"/>
+            
+            <!-- Hour Hand (shaped like real watch hand) -->
+            <g transform="rotate(225 200 200)">
+                <path d="M 195 200 L 197 200 L 199 90 L 201 90 L 203 200 L 205 200 L 203 205 L 197 205 Z" 
+                      fill="url(#goldGradient)" stroke="#c9a548" stroke-width="0.5"/>
+                <path d="M 198 90 L 200 85 L 202 90 Z" fill="#d4af37"/>
+            </g>
+            
+            <!-- Minute Hand (longer, thinner) -->
+            <g transform="rotate(180 200 200)">
+                <path d="M 197 200 L 198.5 200 L 199.5 60 L 200.5 60 L 201.5 200 L 203 200 L 201.5 205 L 198.5 205 Z" 
+                      fill="url(#goldGradient)" stroke="#c9a548" stroke-width="0.5"/>
+                <path d="M 199 60 L 200 55 L 201 60 Z" fill="#d4af37"/>
+            </g>
+            
+            <!-- Second Hand (thin and red - optional) -->
+            <g transform="rotate(90 200 200)">
+                <line x1="200" y1="200" x2="200" y2="65" stroke="#ff4444" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="200" cy="65" r="2" fill="#ff4444"/>
+            </g>
+            
+            <!-- Center Hub -->
+            <circle cx="200" cy="200" r="12" fill="#1a1a1a" stroke="#3a3a3a" stroke-width="1"/>
+            <circle cx="200" cy="200" r="8" fill="url(#centerGradient)"/>
+            <circle cx="200" cy="200" r="4" fill="#d4af37"/>
+            
+            <!-- Gradients -->
+            <defs>
+                <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#c9a548;stop-opacity:1" />
+                    <stop offset="50%" style="stop-color:#d4af37;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#c9a548;stop-opacity:1" />
+                </linearGradient>
+                <radialGradient id="centerGradient">
+                    <stop offset="0%" style="stop-color:#4a4a4a;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#2a2a2a;stop-opacity:1" />
+                </radialGradient>
+            </defs>
+            
+            <!-- Watch Brand Text (optional) -->
+            <text x="200" y="120" text-anchor="middle" fill="#666" font-size="12" font-family="serif" letter-spacing="2">MINIMAL</text>
+            <text x="200" y="280" text-anchor="middle" fill="#555" font-size="10" font-family="sans-serif">AUTOMATIC</text>
+        </svg>
+    </div>
+</body>
+</html>
